@@ -1,0 +1,90 @@
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+    id 'signing'
+}
+
+group = 'com.cnb'
+version = '1.0.0'
+sourceCompatibility = '1.8'
+targetCompatibility = '1.8'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // JSON Serialization
+    implementation 'com.google.code.gson:gson:2.8.9'
+    
+    // Logging
+    implementation 'org.slf4j:slf4j-api:1.7.36'
+    
+    // Test Dependencies
+    testImplementation 'junit:junit:4.13.2'
+    testRuntimeOnly 'org.slf4j:slf4j-simple:1.7.36'
+}
+
+java {
+    withSourcesJar()
+    withJavadocJar()
+}
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
+
+tasks.withType(Javadoc) {
+    options.encoding = 'UTF-8'
+    options.charSet = 'UTF-8'
+    options.addStringOption('Xdoclint:none', '-quiet')
+}
+
+test {
+    useJUnit()
+    testLogging {
+        events "passed", "skipped", "failed"
+        exceptionFormat "full"
+    }
+}
+
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            from components.java
+            
+            pom {
+                name = 'Message Push SDK for Java'
+                description = 'A Java SDK for message push service with support for SMS, Email, WeChat, DingTalk and more'
+                url = 'https://github.com/cnb/message-push4j'
+                
+                licenses {
+                    license {
+                        name = 'MIT License'
+                        url = 'https://opensource.org/licenses/MIT'
+                    }
+                }
+                
+                developers {
+                    developer {
+                        name = 'CNB Team'
+                        email = 'dev@cnb.cool'
+                        organization = 'CNB'
+                        organizationUrl = 'https://cnb.cool'
+                    }
+                }
+                
+                scm {
+                    connection = 'scm:git:git://github.com/cnb/message-push4j.git'
+                    developerConnection = 'scm:git:ssh://github.com/cnb/message-push4j.git'
+                    url = 'https://github.com/cnb/message-push4j'
+                }
+            }
+        }
+    }
+    
+    repositories {
+        mavenLocal()
+    }
+}
+
